@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Untuk Cici 🤍</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Comic Sans MS", cursive;
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #3a0f18, #140507);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.18);
+        font-size: 18px;
+        animation: float 8s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(-30px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+      }
+
+      #box {
+        background: #fff;
+        width: 420px;
+        padding: 32px;
+        border-radius: 22px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+
+      h1 {
+        color: #4a1420;
+      }
+
+      p {
+        color: #444;
+        line-height: 1.7;
+        font-size: 15.5px;
+      }
+
+      button {
+        border: none;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+      }
+
+      #btnStart,
+      #btnYes {
+        background: #4a1420;
+        color: #fff;
+      }
+
+      #btnYes:hover {
+        transform: scale(1.08);
+        box-shadow: 0 12px 28px rgba(74, 20, 32, 0.45);
+      }
+
+      #btnNo {
+        background: #e0e0e0;
+        color: #555;
+      }
+
+      #btnNo.nakal {
+        position: absolute;
+        transition: left 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28),
+          top 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      }
+
+      #question,
+      #result {
+        display: none;
+        min-height: 180px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ❤️ love floating -->
+    <div class="heart" style="top: 10%; left: 12%">❤️</div>
+    <div class="heart" style="top: 80%; left: 80%">❤️</div>
+    <div class="heart" style="top: 50%; left: 92%">❤️</div>
+    <div class="heart" style="top: 85%; left: 6%">❤️</div>
+
+    <div id="box">
+      <!-- OPENING -->
+      <div id="opening">
+        <h1>Hayy Cici 🤍</h1>
+        <p>
+          Ada perasaan yang tumbuh pelan-pelan,<br />
+          tenang, tapi nyata.
+        </p>
+        <button id="btnStart">Klik untuk lihat</button>
+      </div>
+
+      <!-- QUESTION -->
+      <div id="question">
+        <p>
+          Ca tau hubungan kita banyak berantemnya , tapi menurut ca kalau kita sama sama terus kita pasti bisa ,
+          ca mau bilang,
+        </p>
+        <h1>Ca sayang ke Ci, CICI</h1>
+        <h1>Ci mau ga lebih dari HTS sama Ca?🤍</h1>
+        <br />
+        <button id="btnYes">Iyaa Mauu</button>
+        <button id="btnNo">Gak Dulu..!</button>
+      </div>
+
+      <!-- RESULT -->
+      <div id="result">
+        <h1>Terima kasih 🤍</h1>
+        <p>Ca ingin jadi tempat pulang,<br />bukan sekadar singgah.</p>
+        <p>Ca nggak janji sempurna,<br />tapi Ca janji buat terus berubah.</p>
+        <p>
+          Semoga kita bisa tumbuh bareng ✨ <br />
+          Semoga kita bisa belajar untuk tumbuh lebih baik, menjadi sama sama lebih dewasa buat pertahanin hubungan ini 
+	ya ✨
+        </p>
+        <h1>Love u Dewi Lestari❤️</h1>
+        <p>Dewi D nya apa?</p>
+        <p>Di setiap langkahku ku, kan selalu merindukan dirimu...</p>
+      </div>
+    </div>
+
+    <script>
+      /* ================= AUDIO MP3 ================= */
+      const music = new Audio("https://files.catbox.moe/97kyk6.mp3");
+      music.loop = true;
+      music.volume = 0.4;
+
+      function playCalmPiano() {
+        music.volume = 0.35;
+        music.play().catch(() => {});
+      }
+
+      function playRomanticPiano() {
+        music.volume = 0.7;
+      }
+
+      /* ================= UI LOGIC ================= */
+      const btnStart = document.getElementById("btnStart");
+      const btnYes = document.getElementById("btnYes");
+      const btnNo = document.getElementById("btnNo");
+      const opening = document.getElementById("opening");
+      const question = document.getElementById("question");
+      const result = document.getElementById("result");
+      const box = document.getElementById("box");
+
+      let sudahDiklik = false;
+
+      btnStart.onclick = () => {
+        playCalmPiano();
+        opening.style.display = "none";
+        question.style.display = "block";
+      };
+
+      btnNo.onclick = () => {
+        btnNo.classList.add("nakal");
+        pindah();
+      };
+
+      function pindah() {
+        const boxRect = box.getBoundingClientRect();
+        const noRect = btnNo.getBoundingClientRect();
+        const yesRect = btnYes.getBoundingClientRect();
+
+        const padding = 20;
+
+        let x, y;
+        let aman = false;
+
+        while (!aman) {
+          x =
+            Math.random() * (boxRect.width - noRect.width - padding * 2) +
+            padding;
+
+          y = Math.random() * (boxRect.height - noRect.height - 160) + 120;
+
+          // cek tabrakan dengan tombol YES
+          const noArea = {
+            left: boxRect.left + x,
+            right: boxRect.left + x + noRect.width,
+            top: boxRect.top + y,
+            bottom: boxRect.top + y + noRect.height,
+          };
+
+          const yesArea = yesRect;
+
+          const tabrakan =
+            noArea.right > yesArea.left &&
+            noArea.left < yesArea.right &&
+            noArea.bottom > yesArea.top &&
+            noArea.top < yesArea.bottom;
+
+          if (!tabrakan) aman = true;
+        }
+
+        btnNo.style.left = x + "px";
+        btnNo.style.top = y + "px";
+      }
+
+      btnYes.onclick = () => {
+        playRomanticPiano();
+        question.style.display = "none";
+        result.style.display = "block";
+      };
+    </script>
+  </body>
+</html>
